@@ -5,9 +5,34 @@ metadata:
   namespace: eventhub
   annotations:
     ingress.kubernetes.io/ssl-redirect: "false"
+    # cert-manager emite el certificado TLS de Let's Encrypt para el host de GKE
+    cert-manager.io/cluster-issuer: letsencrypt-prod
 spec:
   ingressClassName: traefik
+  tls:
+    - hosts:
+        - 34-73-124-79.sslip.io
+      secretName: eventhub-tls
   rules:
+    # GKE: dominio público con HTTPS. /api -> api-gateway, resto -> frontend web
+    - host: 34-73-124-79.sslip.io
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: api-gateway
+                port:
+                  number: 8000
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: web
+                port:
+                  number: 80
+    # Sin host (k3d local o acceso por IP): todo al api-gateway, como antes
     - http:
         paths:
           - path: /

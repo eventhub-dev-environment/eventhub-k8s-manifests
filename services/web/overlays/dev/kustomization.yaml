@@ -1,0 +1,9 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: eventhub
+resources:
+  - ../../base
+images:
+  - name: eventhub-web
+    newName: us-east1-docker.pkg.dev/eventhub-saas-2026/eventhub/eventhub-web
+    newTag: 322efd7
