@@ -6,5 +6,5 @@ metadata:
 data:
   SPRING_PROFILES_ACTIVE: "dev"
   MANAGEMENT_TRACING_EXPORT_ZIPKIN_ENDPOINT: "http://zipkin:9411/api/v2/spans"
-  PAYMENT_CHECKOUT_SUCCESS_URL: "https://34-73-124-79.sslip.io/me/bookings?checkout=success"
-  PAYMENT_CHECKOUT_CANCEL_URL: "https://34-73-124-79.sslip.io/me/bookings?checkout=cancel"
+  PAYMENT_CHECKOUT_SUCCESS_URL: "https://34-73-124-79.sslip.io/checkout/success"
+  PAYMENT_CHECKOUT_CANCEL_URL: "https://34-73-124-79.sslip.io/checkout/cancel"
